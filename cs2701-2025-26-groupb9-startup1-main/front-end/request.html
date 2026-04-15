@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emergency Transport Hub - Request</title>
+  <link rel="stylesheet" href="request.css?v=2">
+  <script src="authGuard.js"></script>
+  <script defer src="request.js?v=3"></script>
+  <script src="navDriver.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo-box">
+      <img src="../design/Logo.svg" alt="Service Logo" class="logo-img">
+    </div>
+    <nav>
+      <a href="homepage.html">Home</a>
+      <a href="MedSearch.html">Medsearch</a>
+      <a href="request.html" class="nav-highlight">Emergency</a>
+      <a href="profilepage.html">Profile</a>
+      <a href="SignIn.html">Log out</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="title large-title">Emergency Transport Request</h2>
+      <p class="subtext highlight-msg">Help is on the way – please fill out the below</p>
+      <form id="requestForm" novalidate>
+        <label for="location">Your Location:</label>
+        <input type="text" id="location" placeholder="Enter address or coordinates" required>
+      </form>
+      <form id="requestForm" novalidate>
+        <label for="phoneNumber">Your Phone Number:</label>
+        <input type="text" id="phoneNumber" placeholder="Enter your phone number" required>
+        <button type="button" id="requestBtn" class="request-btn"> Confirm Request</button>
+      </form>
+
+      <div class="status-board">
+        <div class="status-row">
+          <span class="status-label">Request Status:</span>
+          <span id="reqStatus">Idle</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Driver Name:</span>
+          <span id="driverName">—</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">ETA:</span>
+          <span id="etaText">—</span>
+        </div>
+      </div>
+
+      <div class="activity">
+        <h3>Updates</h3>
+        <ul id="activityLog">
+          <li class="muted">No activity yet.</li>
+        </ul>
+      </div>
+
+      <button type="button" id="reopenDriverAssignedModal" class="secondary-btn hidden">
+        Show Driver Details
+      </button>
+    </section>
+  </main>
+
+  <div id="driverAssignedModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Driver Assigned</h3>
+      <p id="modalStatusText">Your driver is on the way.</p>
+      <div class="modal-detail"><strong>Driver:</strong> <span id="modalDriverName">—</span></div>
+      <div class="modal-detail"><strong>Phone:</strong> <span id="modalPhoneNumber">—</span></div>
+      <div class="modal-detail"><strong>Pickup:</strong> <span id="modalLocation">—</span></div>
+      <div class="modal-detail"><strong>ETA:</strong> <span id="modalEta">—</span></div>
+      <div class="modal-countdown" id="modalCountdown">00:00</div>
+      <button type="button" id="closeDriverAssignedModal" class="request-btn">Close</button>
+    </div>
+  </div>
+</body>
+</html>

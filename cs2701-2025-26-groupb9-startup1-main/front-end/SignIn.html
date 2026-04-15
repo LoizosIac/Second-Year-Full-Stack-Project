@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+
+    <!-- LINK TO  CSS -->
+    <link rel="stylesheet" href="SignIn.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <div class="navbar-inner">
+        <img src="../design/Logo.svg" class="logo-img" alt="logo">
+        <nav class="nav-links">
+          <a class="nav-link" href="homepage.html">Home</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <div class="container">
+        <h1>Sign In</h1>
+
+        <!-- FORM CARD -->
+        <form class="card" id="sign-in-form">
+            <label>Email/Phone number*</label>
+            <input type="text" id="login-email-or-phone" placeholder="Enter your email or number" required>
+
+            <label>Password*</label>
+            <input type="password" id="login-password" placeholder="Enter your password" required>
+
+            <p class="forgot"><a href="ForgotPassword.html">Did you forget your password?</a></p>
+
+            <button type="submit">Sign In</button>
+
+            <p class="signup-text" id="sign-in-message" aria-live="polite"></p>
+
+            <p class="signup-text">
+                Dont have an account?
+                <a href="SignUp.html">Register for an account</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="navDriver.js"></script>
+    <script src="SignIn.js"></script>
+</body>
+</html>

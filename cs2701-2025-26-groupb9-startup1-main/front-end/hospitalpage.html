@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hospital Dashboard | SafeMum</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="hospitalpage.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+
+      <div class="logo">
+        <img src="../design/Logo.svg" class="logo-img" alt="SafeMum Logo">
+      </div>
+
+      <nav class="nav">
+        <a href="homepage.html" class="nav-item">Home</a>
+        <a href="SignIn.html" class="nav-item">Log out</a>
+      </nav>
+
+    </div>
+  </header>
+  <!-- MAIN -->
+  <main class="page">
+    <section class="page-header">
+      <h1 class="page-title">Incoming Patients</h1>
+      <p class="page-subtitle">
+        View incoming emergency cases, track their estimated time of arrival, and record treatment notes after visit.
+      </p>
+    </section>
+
+    <!-- OVERVIEW + FILTERS CARD -->
+    <section class="card">
+      <div>
+        <h2 class="section-title">Overview</h2>
+        <p>Total incoming patients: <strong id="total-patients">0</strong></p>
+        <p>On the way : <strong id="on-the-way-count">0</strong></p>
+        <p>Waiting for notes : <strong id="waiting-notes-count">0</strong></p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Filters</h2>
+
+        <label class="field">
+          <span class="label">Status</span>
+          <select class="input select" id="status-filter">
+            <option value="ALL">ALL</option>
+            <option value="ON_THE_WAY">On the way</option>
+            <option value="ARRIVED">Arrived</option>
+            <option value="WAITING_FOR_NOTES">Waiting for notes</option>
+          </select>
+        </label>
+
+      </div>
+    </section>
+
+    <!-- PATIENT TABLE CARD -->
+    <section class="card">
+      <table class="table">
+
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Status</th>
+            <th>Estimated Time of Arrival</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="4" class="empty-row">Loading incoming patients...</td>
+          </tr>
+        </tbody>
+
+      </table>
+    </section>
+  </main>
+
+  <div class="modal-bg hide" id="patient-modal" aria-hidden="true">
+    <div class="modal">
+      <h2 class="modal-title" id="patient-modal-title">Patient Details</h2>
+      <p class="modal-text" id="patient-meta"></p>
+      <div class="notes-block">
+        <h3 class="notes-title">Treatment Notes</h3>
+        <div class="notes-list" id="patient-notes-list">
+          <p class="note-empty">No notes yet.</p>
+        </div>
+      </div>
+      <form class="note-form" id="patient-note-form">
+        <label class="field">
+          <span class="label">Add Note</span>
+          <textarea class="input textarea" id="patient-note-input" rows="4" placeholder="Record treatment or visit notes"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="close-patient-modal" type="button">Close</button>
+          <button class="btn-primary" id="save-patient-note" type="submit">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="authGuard.js"></script>
+  <script src="navDriver.js"></script>
+  <script src="hospitalpage.js"></script>
+</body>
+</html>

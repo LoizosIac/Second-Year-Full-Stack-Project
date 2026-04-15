@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>CareBridge</title>
+    <link rel="stylesheet" href="homepage.css?v=4">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="../design/Logo.svg" alt="carebridge-logo">
+            </div>
+            <ul>
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="MedSearch.html" data-requires-auth>Medsearch</a></li>
+            <li><a href="emergency_request.html?v=2" data-requires-auth class="nav-emergency">Emergency</a></li>
+            <li><a href="profilepage.html" data-requires-auth>Profile</a></li>
+            <li><a href="SignIn.html" data-role="login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="heading">
+            <h1>Welcome to CareBridge</h1>
+            <p>Providing fast emergency transport for expectant mothers.</p>
+            <button type="button" id="request-transport-button" class="rt-button">Request transport</button>
+        </section>
+
+        <section class="services">
+            <div class="services-description">
+            <div class="service-header">
+                <div class="icon">
+                <img src="../design/Screenshot (23) 2.svg" alt="clock">
+            </div>
+            <h3>Quick Assistance</h3>
+            </div>
+            <p>In case of a medical emergency, request immediate transport to the nearest medical facility.</p>
+            </div>
+            <div class="services-description">
+            <div class="service-header">
+                <div class="icon">
+                <img src ="../design/Screenshot (24) 2.svg" alt="paper">
+            </div>
+            <h3>Medical Information</h3>
+            </div>
+            <p>Ensure your personal and health details are accurate for better care during emergencies.</p>
+            </div>
+            <div class="services-description">
+            <div class="service-header">
+                <div class="icon">
+                <img src="../design/Screenshot (25) 2.svg" alt="location-pin">
+            </div>
+            <h3>Transportation status</h3>
+            </div>
+            <p>Track the location and estimated arrival time of your requested transport.</p>
+            </div>
+        </section>
+    </main>
+    <script src="navDriver.js?v=4"></script>
+    <script src="homepage.js?v=4"></script>
+    <script>
+      (function () {
+        function hasActiveSession() {
+          return localStorage.getItem("isLoggedIn") === "true"
+            || Boolean(localStorage.getItem("authToken"))
+            || Boolean(localStorage.getItem("userId"));
+        }
+
+        function getStoredRole() {
+          return (localStorage.getItem("userRole") || "").trim().toUpperCase();
+        }
+
+        function syncHomepageUi() {
+          const loginLink = document.querySelector('[data-role="login"]');
+          const requestButton = document.getElementById("request-transport-button");
+          const loggedIn = hasActiveSession();
+          const role = getStoredRole();
+          const isDriver = role === "DRIVER";
+          const isRestrictedDashboardRole = role === "HOSPITAL" || role === "PHARMACY";
+
+          if (loginLink) {
+            loginLink.textContent = loggedIn ? "Log out" : "Login";
+            loginLink.href = "SignIn.html";
+          }
+
+          if (requestButton) {
+            const disableRequestButton = !loggedIn || isDriver || isRestrictedDashboardRole;
+            requestButton.disabled = disableRequestButton;
+            requestButton.classList.toggle("is-disabled", disableRequestButton);
+            requestButton.setAttribute("aria-disabled", String(disableRequestButton));
+            requestButton.style.backgroundColor = disableRequestButton ? "#9aa3ad" : "";
+            requestButton.style.color = "#ffffff";
+          }
+        }
+
+        window.addEventListener("pageshow", syncHomepageUi);
+        window.addEventListener("focus", syncHomepageUi);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) {
+            syncHomepageUi();
+          }
+        });
+        document.addEventListener("click", function (event) {
+          const loginLink = event.target.closest('[data-role="login"]');
+          if (!loginLink) {
+            const requestButton = event.target.closest("#request-transport-button");
+            if (!requestButton) {
+              return;
+            }
+
+            const loggedIn = hasActiveSession();
+            const role = getStoredRole();
+            const isDriver = role === "DRIVER";
+            const isRestrictedDashboardRole = role === "HOSPITAL" || role === "PHARMACY";
+
+            if (!loggedIn) {
+              event.preventDefault();
+              window.location.href = "SignIn.html";
+              return;
+            }
+
+            if (isDriver || isRestrictedDashboardRole) {
+              event.preventDefault();
+              return;
+            }
+
+            window.location.href = "emergency_request.html?v=2";
+            return;
+          }
+
+          if (!hasActiveSession()) {
+            return;
+          }
+
+          event.preventDefault();
+          localStorage.setItem("isLoggedIn", "false");
+          localStorage.removeItem("authToken");
+          localStorage.removeItem("userId");
+          localStorage.removeItem("userRole");
+          localStorage.removeItem("userName");
+          localStorage.removeItem("userEmail");
+          localStorage.removeItem("driverNavEnabled");
+          window.location.href = "SignIn.html";
+        });
+        syncHomepageUi();
+      }());
+    </script>
+  </body>
+</html>

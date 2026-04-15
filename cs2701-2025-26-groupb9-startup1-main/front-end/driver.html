@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Driver Dashboard - CareBridge</title>
+  <link rel="stylesheet" href="driver.css?v=2">
+  <script src="authGuard.js"></script>
+  <script src="navDriver.js"></script>
+  <script defer src="dashboard.js?v=1"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo-box">
+      <img src="../design/Logo.svg" alt="Service Logo" class="logo-img">
+    </div>
+    <nav>
+      <a href="homepage.html">Home</a>
+      <a href="driver.html">Driver</a>
+      <a href="MedSearch.html">Medsearch</a>
+      <a href="request.html" class="nav-highlight">Emergency</a>
+      <a href="profilepage.html">Profile</a>
+      <a href="SignIn.html">Log out</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="title large-title">Driver Dashboard</h2>
+      <p class="subtext highlight-msg">Manage incoming emergency transport requests below</p>
+      <div id="driverMessage" class="subtext muted">Loading requests...</div>
+      <div id="driverRequests"></div>
+    </section>
+  </main>
+</body>
+</html>

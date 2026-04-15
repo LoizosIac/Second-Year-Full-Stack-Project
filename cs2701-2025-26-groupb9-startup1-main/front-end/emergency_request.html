@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>CareBridge</title>
+  <link rel="stylesheet" href="emergency_request.css?v=2">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <header>
+    <nav>
+     <div class="logo">
+     <img src="../design/Logo.svg" alt="carebridge-logo">
+     </div>
+     <ul>
+     <li><a href="homepage.html">Home</a></li>
+      <li><a href="MedSearch.html">Medsearch</a></li>
+      <li><a href="emergency_request.html?v=2" class="nav-emergency">Emergency</a></li>
+      <li><a href="profilepage.html">Profile</a></li>
+      <li><a href="SignIn.html">Log out</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2 class="title">Emergency Transport Request</h2>
+      <p class="subtext">Press the button below to confirm your request and an emergency transport will be dispatched.</p>
+      <form id="requestForm" novalidate>
+        <label for="location">Your Location:</label>
+        <input type="text" id="location" placeholder="Enter address or coordinates" required>
+        <button type="button" id="confirmBtn" class="cr-button">Confirm request</button>
+      </form>
+    </section>
+  </main>
+  <script src="authGuard.js"></script>
+  <script src="navDriver.js"></script>
+  <script src="emergency_request.js?v=3"></script>
+</body>
+</html>

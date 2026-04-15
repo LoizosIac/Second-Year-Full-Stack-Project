@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <!-- LINK CSS -->
+    <link rel="stylesheet" href="SignUp.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-inner">
+            <img src="../design/Logo.svg" class="logo-img" alt="logo">
+            <nav class="nav-links">
+              <a class="nav-link" href="homepage.html">Home</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <div class="container">
+        <h1>Sign Up</h1>
+
+        <div class="role-section">
+            <p class="signup-note">If you are a pharmacy or hospital please choose.</p>
+            <div class="role-buttons">
+                <button class="role pharmacy" type="button" data-role="PHARMACY" data-target="MedRequest.html">Pharmacy</button>
+                <button class="role hospital" type="button" data-role="HOSPITAL" data-target="hospitalpage.html">Hospital</button>
+            </div>
+        </div>
+
+        <!-- SIGN UP CARD -->
+        <form class="card" id="sign-up-form">
+
+            <div class="field hidden" id="business-group">
+                <label>Business Name*</label>
+                <input type="text" id="businessName" placeholder="Enter your business name">
+            </div>
+
+            <div class="field" id="name-group">
+                <label>Name*</label>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+            </div>
+
+            <label>Email/Phone number*</label>
+            <input type="email" id="email" placeholder="Enter email address" required>
+
+            <label>Phone Number</label>
+            <input type="text" id="phone" placeholder="Enter phone number">
+
+            <label>Address</label>
+            <input type="text" id="address" placeholder="Enter address">
+
+            <label> Password*</label>
+            <input type="password" id="password" placeholder="Create a password" required>
+
+            <label>Confirm Password*</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+
+            <button type="submit">Register</button>
+
+            <p class="signup-text" id="sign-up-message" aria-live="polite"></p>
+
+            <p class="signup-text">
+                Already a member?
+                <a href="SignIn.html">Sign in</a>
+            </p>
+        </form>
+    </div>
+
+    <script src="navDriver.js"></script>
+    <script src="SignUp.js"></script>
+</body>
+</html>

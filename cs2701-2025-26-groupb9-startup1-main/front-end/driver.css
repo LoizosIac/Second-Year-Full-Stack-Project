@@ -1,0 +1,168 @@
+/* Base layout */
+body {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+}
+
+/* Header with logo and nav */
+.header {
+  background-color: #0f6d6b;
+  color: white;
+  padding: 0 24px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+
+/* Navigation links */
+nav a {
+  color: #eaf4f4;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+nav a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+nav a.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.nav-highlight {
+  background-color: #ff1f1f;
+  border: 2px solid #ff1f1f;
+  color: white;
+  box-shadow: 0 10px 24px rgba(255,31,31,0.3);
+  padding: 12px 22px;
+  font-weight: 700;
+}
+
+/* Main container */
+main {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+/* Section titles and subtext */
+.title {
+  color: #1A1A1A;
+}
+
+.large-title {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.subtext,
+.muted {
+  color: #6B7280;
+}
+
+.highlight-msg {
+  font-weight: bold;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+/* Form styling */
+form {
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+}
+
+/* Button styling */
+.request-btn {
+  background-color: #e46559;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.request-btn:hover {
+  background-color: #e65c50;
+}
+
+/* Decline button variant */
+.decline-btn {
+  background-color: white; /* make decline button background white */
+  color: #e62020; /* use red text for contrast */
+  border: 1px solid #e62020; /* visible border so button keeps a shape */
+  margin-left: 10px;
+}
+
+.decline-btn:hover {
+  background-color: #ffecec; /* subtle red tint on hover */
+}
+
+/* Status board */
+.status-board {
+  margin-top: 20px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* Activity log */
+.activity {
+  margin-top: 30px;
+}
+
+.activity ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+/* Request card layout */
+.request-card {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="profilepage.css">
+  <meta charset="UTF-8" />
+  <title>Emergency Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="../design/Logo.svg" alt="SafeMum Logo" class="logo-img">
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="homepage.html" class="nav-item">Home</a>
+        <a href="MedSearch.html" class="nav-item">MedSearch</a>
+        <a href="emergency_request.html?v=2" class="nav-item nav-emergency">Emergency</a>
+        <a href="profilepage.html" class="nav-item">Profile</a>
+        <a href="SignIn.html" class="nav-item">Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="page">
+    <section class="page-header">
+      <h1 class="page-title">My Profile</h1>
+      <p class="page-subtitle">
+        Update your personal and health details so doctors can prepare faster during emergencies.
+      </p>
+
+      <!-- ROLE TABS -->
+      <div class="tabs" role="tablist">
+        <button
+          class="tab active"
+          id="mother-tab"
+          role="tab"
+          aria-selected="true"
+          aria-controls="mother-panel">
+          Mother
+        </button>
+
+        <button
+          class="tab"
+          id="driver-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="driver-panel">
+          Driver
+        </button>
+      </div>
+    </section>
+        <!-- PROFILE CARD -->
+    <section class="card">
+
+      <!-- LEFT COLUMN PERSONAL INFO -->
+      <div>
+        <h2 class="section-title">Personal Information</h2>
+
+        <form class="form" id="personal-form">
+          <label class="field">
+            <span class="label">Name</span>
+            <input class="input" type="text" name="name" autocomplete="name" />
+          </label>
+
+          <label class="field">
+            <span class="label">Phone Number</span>
+            <input class="input" type="tel" name="phone" autocomplete="tel" />
+          </label>
+
+          <label class="field">
+            <span class="label">Email</span>
+            <input class="input" type="email" name="email" autocomplete="email" />
+          </label>
+
+          <label class="field">
+            <span class="label">Address</span>
+            <input class="input" type="text" name="address" autocomplete="street-address" />
+          </label>
+        </form>
+      </div>
+
+      <!-- RIGHT COLUMN MOTHER EMERGENCY DETAILS -->
+      <div class="col right"
+           id="mother-panel"
+           role="tabpanel"
+           aria-labelledby="mother-tab">
+
+        <h2 class="section-title">Emergency Details</h2>
+
+        <form class="form" id="mother-form">
+          <label class="field">
+            <span class="label">Pregnancy Status</span>
+            <input class="input" type="text" name="pregnancyStatus" />
+          </label>
+
+          <label class="field">
+            <span class="label">Expected Due Date</span>
+            <input class="input" type="date" name="dueDate" />
+          </label>
+
+          <label class="field">
+            <span class="label">Existing Conditions</span>
+            <textarea class="input textarea" name="conditions"></textarea>
+          </label>
+
+          <label class="field">
+            <span class="label">Prescribed Medication</span>
+            <textarea class="input textarea" name="medication"></textarea>
+          </label>
+        </form>
+      </div>
+
+            <!-- RIGHT COLUMN DRIVER DETAILS -->
+      <div class="col right hidden"
+           id="driver-panel"
+           role="tabpanel"
+           aria-labelledby="driver-tab">
+
+        <h2 class="section-title">Driver Details</h2>
+
+        <form class="form" id="driver-form">
+          <label class="field">
+            <span class="label">Licence Number</span>
+            <input class="input" type="text" name="licenceNumber" />
+          </label>
+
+          <label class="field">
+            <span class="label">Vehicle Type</span>
+            <input class="input" type="text" name="vehicleType" />
+          </label>
+
+          <label class="field">
+            <span class="label">Vehicle Registration</span>
+            <input class="input" type="text" name="vehiclePlate" />
+          </label>
+
+          <label class="field">
+            <span class="label">Area of Operation</span>
+            <input class="input" type="text" name="area" />
+          </label>
+
+          <label class="field">
+            <span class="label">Experience</span>
+            <input class="input" type="text" name="experience" />
+          </label>
+        </form>
+      </div>
+
+      <div class="actions card-actions">
+        <button class="btn-primary" id="save-button" type="button">
+          Save Changes
+        </button>
+      </div>
+    </section>
+
+  </main>
+  <!-- MODAL CHANGES SAVED -->
+  <div class="modal-bg hide" id="save-modal" aria-hidden="true">
+    <div class="modal">
+      <h2 class="modal-title">Changes Saved</h2>
+      <p class="modal-text">Your profile information has been updated successfully.</p>
+      <button class="btn-primary" id="close-modal-button" type="button">Close</button>
+    </div>
+  </div>
+  <script src="authGuard.js"></script>
+  <script src="navDriver.js"></script>
+  <script src="profilepage.js"></script>
+</body>
+</html>
